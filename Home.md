@@ -4,20 +4,21 @@ This tool identifies the coupling and hence architectural depts with the package
 
 # Metrics
 Definitions (from Robert C. Martin’s Stability Metrics)
-## Afferent Coupling (Ca):
+## Fan In:
 * The number of other packages that depend on a given package, so the number of incoming dependencies.
-* A package with high Ca is likely critical for the system, and changes to it will have a wide impact.
-* Defined by Robert C. Martin in “Design Principles and Design Patterns” (2000).
+* A package with high value is likely critical for the system, and changes to it will have a wide impact.
+* In the future I may enhance this to support actual Afferent Coupling defined by Robert C. Martin.
 
-## Efferent Coupling (Ce):
+
+## Fan Out:
 * The number of packages that a given package depends on, so the number of outgoing dependencies.
-* A package with high Ce may be fragile because changes in its dependencies can affect it.
-* Defined by Robert C. Martin in “Design Principles and Design Patterns” (2000).
+* A package with high value may be fragile because changes in its dependencies can affect it.
+* In the future I may enhance this to support actual Efferent Coupling defined by Robert C. Martin.
 
 ## Instability Metric
-* Used to measure the flexibility of a module/package.
 * A ratio that helps understand how “volatile” a package is
    - I = 0 means the package is very stable (many depend on it but it doesn’t depend on others).
    - I = 1 means the package is volatile (depends on others but isn’t depended upon much).
-* Defined by Robert C. Martin in “Design Principles and Design Patterns” (2000).
+* Introduced in “Design Principles and Design Patterns” by Robert C. Martin (2000).
+* This metric by definition is calculated on Efferent and Afferent Coupling and not Fan In/Out. But here I used the simpler metrics.
 
